@@ -1,10 +1,14 @@
 # Repository Guidelines
 
+> This file is shared with `AGENTS.alpha.md` and `CLAUDE.alpha.md` via symlinks to `.agents/INSTRUCTIONS.alpha.md` — edits affect all three.
+
+A worker is a small Node/TypeScript program hosted by Notion. Capabilities are **Tools** (callable functions for Notion custom agents) and **Syncs** (pull external data into Notion databases).
+
 ## Project Structure & Module Organization
-- `src/index.ts` defines the worker and capabilities.
+- `src/index.ts` defines the worker and capabilities. Ships with an example `sayHello` tool — delete it before adding real capabilities.
 - `.examples/` has focused samples (sync, tool, automation, OAuth, webhook).
-- Shared agent skills live in `.agents/skills/`. `.claude/skills` is kept as a compatibility symlink for Claude-specific discovery.
-- Generated: `dist/` build output, `workers.json` CLI config.
+- `.agents/skills/` contains agent skills that auto-load on relevant work: `sync-guide` (sync architecture reference), `sync-debug`, `sync-validate`, `sync`. `.claude/skills` is a compatibility symlink for Claude-specific discovery.
+- Generated, do not hand-edit: `dist/` build output, `workers.json` (written by `ntn workers deploy`).
 
 ## Worker & Capability API (SDK)
 - `@notionhq/workers` provides `Worker`, schema helpers, and builders; the `ntn` CLI powers worker management.
